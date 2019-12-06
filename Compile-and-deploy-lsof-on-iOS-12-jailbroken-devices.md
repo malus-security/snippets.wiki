@@ -1,0 +1,125 @@
+### Compile lsof
+
+Download the source code an unarchive it.
+
+```sh
+$ wget http://opensource.apple.com/tarballs/lsof/lsof-53.tar.gz
+$ tar zvxf lsof-53.tar.gz
+```
+
+Go to the the `lsof-53/lsof` directory where you can find the `Configure`
+script. Run it with the argument `darwin`. This script is expecting the
+`LSOF_INCLUDE` environment variable to be set to the `/usr/include` directory of
+your iPhone SDK. To find this out run:
+
+```sh
+$ xcrun --sdk iphoneos --show-sdk-path
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS13.2.sdk
+```
+
+Then run the configuration script:
+
+```sh
+$ LSOF_INCLUDE=$(xcrun --sdk iphoneos --show-sdk-path)/usr/include ./Configure darwin
+```
+
+If you are missing some of the headers necessary, you can find them [here][missing_headers]. Copy them to the correct path starting from `$(xcrun --sdk iphoneos --show-sdk-path)/usr/include`. 
+
+[missing_headers]: https://github.com/emonti/iOS_app_re_tools/tree/master/missing_headers 
+
+After this is solved you should be able to configure lsof. The custom settings I chose that work for me are:
+
+```sh
+Do you want to take inventory (y|n) [y]? y
+```
+
+```sh
+Do you want to customize (y|n) [y]? y 
+```
+
+```sh
+HASSECURITY is disabled.
+
+Enable HASSECURITY (y|n) [n]? y
+
+HASSECURITY will be enabled.
+```
+
+```sh
+HASNOSOCKSECURITY is disabled.
+
+Enable HASNOSOCKSECURITY (y|n) [n]? y
+
+HASNOSOCKSECURITY will be enabled.
+```
+
+```sh
+WARNINGSTATE is enabled.
+
+Disable WARNINGSTATE? (y|n) [n]? n
+
+WARNINGSTATE will not be changed.
+```
+
+```sh
+WARNDEVACCESS is disabled.
+
+Enable WARNDEVACCESS (y|n) [n]? n
+
+WARNDEVACCESS will not be changed.
+```
+
+Here I chose no to avoid using `rereaddev`.
+
+```sh
+HASDCACHE is disabled.
+
+Enable HASDCACHE (y|n) [n]? n 
+
+HASDCACHE will not be changed.
+```
+
+```sh
+HASKERNIDCK is enabled.
+
+Disable HASKERNIDCK (y|n) [n]? y
+
+HASKERNIDCK will be disabled.
+```
+
+Now the configuration should be done and you can compile the code.
+```sh
+$ make CC="$(xcrun --sdk iphoneos --find clang) -isysroot /Users/talkain/tmp/sdk -arch armv7 -arch armv7s -arch arm64 -miphoneos-version-min=8.1"
+```
+
+### Deploy lsof
+
+The fat-binary we have now has to be signed with the certificate. You can find
+your `CERT_ID` but running `security find-identity`
+
+```sh
+$ codesign -fs CERT_ID lsof
+```
+
+Extract the arm64 binary from the fat-binary using `jtool`.
+
+```sh
+$ jtool -arch arm64 -e arch lsof
+$ mv lsof.arch_arm64 lsof_arm64
+$ chmod a+x lsof_arm64
+```
+
+Add entitlement and self sign binary.
+```sh
+$ jtool -arch arm64 --sign --ent ent.xml lsof_arm64
+$ mv out.bin lsof_ent
+```
+
+Now transfer `lsof_ent` to the iOS device. If it runs a version of iOS that is 12 or greater, you have to inject this binary to the Trust Cache to be able to run it.
+
+```sh
+$ #on the Apple device
+$ inject lsof_ent
+$ ./lsof_ent
+(...)
+```
