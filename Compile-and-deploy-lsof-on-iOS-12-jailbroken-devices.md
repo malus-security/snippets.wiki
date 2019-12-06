@@ -123,3 +123,7 @@ $ inject lsof_ent
 $ ./lsof_ent
 (...)
 ```
+
+#### Useful links and credits
+1. https://www.talkain.com/2016/09/compiling-lsof-for-ios-device-on-mac-osx.html
+2. https://github.com/emonti/iOS_app_re_tools/tree/master/missing_headers
