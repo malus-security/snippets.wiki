@@ -1,6 +1,6 @@
-### Compile lsof
+### Compile lsof on macOS
 
-Download the source code an unarchive it.
+Download the source code and unarchive it.
 
 ```sh
 $ wget http://opensource.apple.com/tarballs/lsof/lsof-53.tar.gz
