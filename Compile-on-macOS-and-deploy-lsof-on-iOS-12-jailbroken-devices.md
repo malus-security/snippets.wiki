@@ -23,7 +23,7 @@ Then run the configuration script:
 $ LSOF_INCLUDE=$(xcrun --sdk iphoneos --show-sdk-path)/usr/include ./Configure darwin
 ```
 
-Now you might be missing some headers. Copy all of them from `lsof/missing-headers` buy running the following command:
+Now you might be missing some headers. Copy all of them from the `missing-headers` directory from this repo buy running the following command:
 
 ```sh
 $ sudo cp -r missing-headers/* $(xcrun --sdk iphoneos --show-sdk-path)/usr/include/
