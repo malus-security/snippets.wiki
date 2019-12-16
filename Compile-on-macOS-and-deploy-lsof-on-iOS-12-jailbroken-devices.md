@@ -1,4 +1,4 @@
-### Compile lsof on macOS
+### Configure lsof on macOS
 
 Download the source code and unarchive it.
 
@@ -95,6 +95,8 @@ A new machine.h file has been created in "new_machine.h".
 Do you want to rename machine.h to machine.h.old and replace it with
 new_machine.h (y|n) [y]? y
 ```
+
+### Compile lsof on macOS
 
 Now the configuration should be done and you can compile the code.
 ```sh
