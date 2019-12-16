@@ -23,11 +23,13 @@ Then run the configuration script:
 $ LSOF_INCLUDE=$(xcrun --sdk iphoneos --show-sdk-path)/usr/include ./Configure darwin
 ```
 
-If you are missing some of the headers necessary, you can find them [here][missing_headers]. Copy them to the correct path starting from `$(xcrun --sdk iphoneos --show-sdk-path)/usr/include`. 
+Now you might be missing some headers. Copy all of them from `lsof/missing-headers` buy running the following command:
 
-[missing_headers]: https://github.com/emonti/iOS_app_re_tools/tree/master/missing_headers 
+```sh
+$ sudo cp -r missing-headers/* $(xcrun --sdk iphoneos --show-sdk-path)/usr/include/
+```
 
-After this is solved you should be able to configure lsof. The custom settings I chose that work for me are:
+After this is solved you should be able to configure (and then compile) lsof. The custom settings I chose that work for me are:
 
 ```sh
 Do you want to take inventory (y|n) [y]? y
