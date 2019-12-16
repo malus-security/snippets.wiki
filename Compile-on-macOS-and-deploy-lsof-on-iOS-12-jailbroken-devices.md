@@ -96,7 +96,7 @@ new_machine.h (y|n) [y]? y
 
 Now the configuration should be done and you can compile the code.
 ```sh
-$ make CC="$(xcrun --sdk iphoneos --find clang) -isysroot /Users/talkain/tmp/sdk -arch armv7 -arch armv7s -arch arm64 -miphoneos-version-min=8.1"
+$ make CC="$(xcrun --sdk iphoneos --find clang) -isysroot $(xcrun --sdk iphoneos --show-sdk-path) -arch armv7 -arch armv7s -arch arm64 -miphoneos-version-min=8.1"
 ```
 
 ### Deploy lsof
