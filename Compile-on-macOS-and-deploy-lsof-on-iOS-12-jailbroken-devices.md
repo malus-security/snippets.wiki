@@ -8,22 +8,36 @@ $ tar zvxf lsof-53.tar.gz
 ```
 
 Go to the the `lsof-53/lsof` directory where you can find the `Configure`
-script. Run it with the argument `darwin`. This script is expecting the
-`LSOF_INCLUDE` environment variable to be set to the `/usr/include` directory of
-your iPhone SDK. To find this out run:
+script and run it with the argument `darwin`, as below:
+
+```sh
+$ cd lsof-53/lsof/
+$ ./Configure darwin
+```
+
+You will likely get an output such as the one below:
+
+```sh
+$ ./Configure darwin
+Unknown Darwin release: 19.2.0
+Assuming Darwin 13.0
+FATAL: can't find libproc.h
+```
+
+That's because the `Configure` script is expecting the `LSOF_INCLUDE` environment variable to be set to the include directory of your iPhone SDK. To find the include directory you first need to find the path to the SDK directory by running the command below:
 
 ```sh
 $ xcrun --sdk iphoneos --show-sdk-path
 /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS13.2.sdk
 ```
 
-Then run the configuration script:
+Now you can run the `./Configure` script and set the `LSOF_INCLUDE` environment variable to its value as below:
 
 ```sh
 $ LSOF_INCLUDE=$(xcrun --sdk iphoneos --show-sdk-path)/usr/include ./Configure darwin
 ```
 
-Now you might be missing some headers. Copy all of them from the `lsof-helpers/missing-headers` directory from this repo buy running the following command:
+You might be missing some headers. Copy all of them from the [`lsof-helpers/missing-headers` directory in the repository](https://github.com/malus-security/snippets/tree/master/lsof-helpers) buy running the:
 
 ```sh
 $ sudo cp -r missing-headers/* $(xcrun --sdk iphoneos --show-sdk-path)/usr/include/
