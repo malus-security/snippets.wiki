@@ -134,7 +134,7 @@ The certificate ID is the 10 character string at the end of the line, marked wit
 $ codesign -fs ZZZZZZZZZZ lsof
 ```
 
-Download `jtool` v1 (*not* v2). Extract the arm64 binary from the fat-binary using `jtool`.
+Download [http://newosxbook.com/tools/jtool.tar) (the link points to `jtool` **not** `jtool2`, and that's OK). Extract the arm64 binary from the fat-binary using `jtool`.
 
 ```sh
 $ jtool -arch arm64 -e arch lsof
