@@ -120,10 +120,18 @@ $ make CC="$(xcrun --sdk iphoneos --find clang) -isysroot $(xcrun --sdk iphoneos
 ### Deploy lsof
 
 The fat-binary we have now has to be signed with the certificate. You can find
-your `CERT_ID` but running `security find-identity`
+your certificate ID by running:
 
+``sh
+$ security find-identity
+[...]
+1) XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX "iPhone Developer: Malus Security (ZZZZZZZZZZ)"
+[...]
+``
+
+The certificate ID is the 10 character string at the end of the line, marked with `ZZZZZZZZZZ` above. Use `codesign` and the certificate ID in the command below (replace `ZZZZZZZZZZ` with the actual ID):
 ```sh
-$ codesign -fs CERT_ID lsof
+$ codesign -fs ZZZZZZZZZZ lsof
 ```
 
 Extract the arm64 binary from the fat-binary using `jtool`.
@@ -134,7 +142,7 @@ $ mv lsof.arch_arm64 lsof_arm64
 $ chmod a+x lsof_arm64
 ```
 
-Add entitlement and self sign binary.
+Add the [CLI run entitlement]() (named `ent.xml`) to the `lsof_arm64` binary and then self sign binary using the commands:
 ```sh
 $ jtool -arch arm64 --sign --ent ent.xml lsof_arm64
 $ mv out.bin lsof_ent
