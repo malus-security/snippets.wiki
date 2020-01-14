@@ -142,7 +142,7 @@ $ mv lsof.arch_arm64 lsof_arm64
 $ chmod a+x lsof_arm64
 ```
 
-Add the [CLI run entitlement]() (named `ent.xml`) to the `lsof_arm64` binary and then self sign binary using the commands:
+Add the [CLI run entitlement](https://github.com/malus-security/snippets/tree/master/ios-hello-cli) (named `ent.xml`) to the `lsof_arm64` binary and then self sign binary using the commands:
 ```sh
 $ jtool -arch arm64 --sign --ent ent.xml lsof_arm64
 $ mv out.bin lsof_ent
