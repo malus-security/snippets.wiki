@@ -122,19 +122,19 @@ $ make CC="$(xcrun --sdk iphoneos --find clang) -isysroot $(xcrun --sdk iphoneos
 The fat-binary we have now has to be signed with the certificate. You can find
 your certificate ID by running:
 
-``sh
+```sh
 $ security find-identity
 [...]
 1) XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX "iPhone Developer: Malus Security (ZZZZZZZZZZ)"
 [...]
-``
+```
 
 The certificate ID is the 10 character string at the end of the line, marked with `ZZZZZZZZZZ` above. Use `codesign` and the certificate ID in the command below (replace `ZZZZZZZZZZ` with the actual ID):
 ```sh
 $ codesign -fs ZZZZZZZZZZ lsof
 ```
 
-Extract the arm64 binary from the fat-binary using `jtool`.
+Download `jtool` v1 (*not* v2). Extract the arm64 binary from the fat-binary using `jtool`.
 
 ```sh
 $ jtool -arch arm64 -e arch lsof
@@ -144,16 +144,15 @@ $ chmod a+x lsof_arm64
 
 Add the [CLI run entitlement](https://github.com/malus-security/snippets/tree/master/ios-hello-cli) (named `ent.xml`) to the `lsof_arm64` binary and then self sign binary using the commands:
 ```sh
-$ jtool -arch arm64 --sign --ent ent.xml lsof_arm64
-$ mv out.bin lsof_ent
+$ jtool --inplace -arch arm64 --sign --ent ent.xml lsof_arm64
 ```
 
 Now transfer `lsof_ent` to the iOS device. If it runs a version of iOS that is 12 or greater, you have to inject this binary to the Trust Cache to be able to run it.
 
 ```sh
 $ #on the Apple device
-$ inject lsof_ent
-$ ./lsof_ent
+$ inject lsof_arm64
+$ ./lsof_arm64
 (...)
 ```
 
