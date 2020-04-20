@@ -1,4 +1,4 @@
-These are instructions to build and deploy `lsof` tool (_list open files_) on iOS. Building is done on macOS. The resulting executable (MachO format running on ARM64) is to be deployed on a jailbroken iOS device. It can then be used to list open files and sockets for iOS processes.
+These are instructions to build and deploy `lsof` tool (_list open files_) on iOS. Building is done on macOS. The resulting executable (Mach-O format running on ARM64) is to be deployed on a jailbroken iOS device. It can then be used to list open files and sockets for iOS processes.
 
 ### Configure lsof (on macOS)
 
