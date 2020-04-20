@@ -1,4 +1,6 @@
-### Configure lsof on macOS
+These are instructions to build and deploy `lsof` tool (_list open files_) on iOS. Building is done on macOS. The resulting executable (MachO format running on ARM64) is to be deployed on a jailbroken iOS device. It can then be used to list open files and sockets for iOS processes.
+
+### Configure lsof (on macOS)
 
 Download the source code and unarchive it.
 
@@ -110,7 +112,7 @@ Do you want to rename machine.h to machine.h.old and replace it with
 new_machine.h (y|n) [y]? y
 ```
 
-### Compile lsof on macOS
+### Build lsof (on macOS)
 
 Now the configuration should be done and you can compile the code.
 ```sh
@@ -147,15 +149,23 @@ Add the [CLI run entitlement](https://github.com/malus-security/snippets/tree/ma
 $ jtool --inplace -arch arm64 --sign --ent ent.xml lsof_arm64
 ```
 
-Now transfer `lsof_ent` to the iOS device. If it runs a version of iOS that is 12 or greater, you have to inject this binary to the Trust Cache to be able to run it.
+### Deploy lsof (on iOS)
+
+Now transfer the `lsof_arm64` executable file to the iOS device. You will most likely use SSH (the `scp` command). If the device runs iOS >= 12, you have to inject the binary to the Trust Cache:
 
 ```sh
-$ #on the Apple device
+$ #on the iOS device
 $ inject lsof_arm64
+```
+
+Now you can run the `lsof_arm64` executable:
+
+```sh
+$ #on the iOS device
 $ ./lsof_arm64
 (...)
 ```
 
-#### Useful links and credits
+### Useful links and credits
 1. https://www.talkain.com/2016/09/compiling-lsof-for-ios-device-on-mac-osx.html
 2. https://github.com/emonti/iOS_app_re_tools/tree/master/missing_headers
