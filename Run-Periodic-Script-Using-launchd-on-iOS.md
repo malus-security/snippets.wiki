@@ -3,7 +3,7 @@
   
 **launchd** can be used to continuously run a script or a program  on iOS. This works similar to creating a cron job on a Linux based machine. Natively, the cron daemon does not exist on iOS.
 
-First create a `.plist` file in `/Library/LaunchDaemon/`. This file will contain information about the job such as what program should be run, its arguments or how often to run it. This file has an `xml` format. The file I used is `com.run.lsof.plist`.
+First create a `.plist` file in `/Library/LaunchDaemon/`. This file will contain information about the job such as what program should be run, its arguments or how often to run it. This file has an `xml` format.
 
 Below I describe the keys added to the file in order to make it work. The entire set of keys can be found [here](https://www.launchd.info).
 
@@ -42,13 +42,13 @@ Below I describe the keys added to the file in order to make it work. The entire
 
 The *output* and *error* files specified above are the ones where the output and errors occured while running your script/program, not while loading or starting it.
 
-- A key to specify that I want the program to be relaunched if any sort of error occurs.
+- A key to specify that you want the program to be relaunched if any sort of error occurs.
 ```
 <key>KeepAlive</key>
 <true/>
 ```
 
-- A key to specify that I want my script to run for the first time right after loading.
+- A key to specify that you want your script to run for the first time right after loading.
 ```
 <key>RunAtLoad</key>
 <true/>
