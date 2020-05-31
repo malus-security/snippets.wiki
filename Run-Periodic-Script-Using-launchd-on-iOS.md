@@ -72,4 +72,9 @@ Check if everything is ok.
 > 0 means that no error has occured. Status code `75` means, according to the manual, `Function not implemented`. I was getting the status code when the `.plist` file had a misconfiguration.
 > To be exact,  the key I was using was `Program` instead of `ProgramArguments` and I wasnt' specifying to launch the srcipt as an argument to `/bin/bash`.
 
+If you want to stop this, simply unload the task from launchd.
+```
+# launchctl unload /Library/LaunchDaemon/com.run.lsof.plist
+```
+
 That's all. Enjoy!
