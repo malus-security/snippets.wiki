@@ -1,7 +1,4 @@
-# Run Periodic Script Using launchd on iOS
-
-  
-**launchd** can be used to continuously run a script or a program  on iOS. This works similar to creating a cron job on a Linux based machine. Natively, the cron daemon does not exist on iOS.
+  **launchd** can be used to continuously run a script or a program  on iOS. This works similar to creating a cron job on a Linux based machine. Natively, the cron daemon does not exist on iOS.
 
 First create a `.plist` file in `/Library/LaunchDaemon/`. This file will contain information about the job such as what program should be run, its arguments or how often to run it. This file has an `xml` format.
 
