@@ -1,6 +1,6 @@
   **launchd** can be used to continuously run a script or a program  on iOS. This works similar to creating a cron job on a Linux based machine. Natively, the cron daemon does not exist on iOS.
 
-First create a `.plist` file in `/Library/LaunchDaemon/`. This file will contain information about the job such as what program should be run, its arguments or how often to run it. This file has an `xml` format.
+First create a `.plist` file in `/Library/LaunchDaemons/`. This file will contain information about the job such as what program should be run, its arguments or how often to run it. This file has an `xml` format.
 
 Below I describe the keys added to the file in order to make it work. The entire set of keys can be found [here](https://www.launchd.info).
 
@@ -57,10 +57,10 @@ The *output* and *error* files specified above are the ones where the output and
 <integer>2</integer>
 ```
 
-After creating a new `.plist` in `/Library/LaunchDaemon/` you have to load it so that the launchd daemon knows about it. There should be not output after running this command. Then start it.
+After creating a new `.plist` in `/Library/LaunchDaemons/` you have to load it so that the launchd daemon knows about it. There should be not output after running this command. Then start it.
 ```
-# launchctl load /Library/LaunchDaemon/com.run.lsof.plist
-# launchctl start /Library/LaunchDaemon/com.run.lsof.plist
+# launchctl load /Library/LaunchDaemons/com.run.lsof.plist
+# launchctl start /Library/LaunchDaemons/com.run.lsof.plist
 ```
 
 Check if everything is ok.
@@ -74,7 +74,7 @@ Check if everything is ok.
 
 If you want to stop this, simply unload the task from launchd.
 ```
-# launchctl unload /Library/LaunchDaemon/com.run.lsof.plist
+# launchctl unload /Library/LaunchDaemons/com.run.lsof.plist
 ```
 
 That's all. Enjoy!
